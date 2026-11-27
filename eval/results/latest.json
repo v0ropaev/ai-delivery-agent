@@ -1,0 +1,461 @@
+{
+  "started_at": "2026-11-27T09:47:19+00:00",
+  "prompt_version": "v1.2",
+  "model_fast": "anthropic/claude-haiku-5.5",
+  "model_strong": "anthropic/claude-sonnet-5.5",
+  "intake": {
+    "cases": [
+      {
+        "id": "I01",
+        "expected": [
+          "not_a_task"
+        ],
+        "got": "not_a_task",
+        "ok": true,
+        "expected_type": null,
+        "got_type": null,
+        "type_ok": true
+      },
+      {
+        "id": "I02",
+        "expected": [
+          "not_a_task"
+        ],
+        "got": "not_a_task",
+        "ok": true,
+        "expected_type": null,
+        "got_type": null,
+        "type_ok": true
+      },
+      {
+        "id": "I03",
+        "expected": [
+          "hotfix"
+        ],
+        "got": "hotfix",
+        "ok": true,
+        "expected_type": "incident",
+        "got_type": "incident",
+        "type_ok": true
+      },
+      {
+        "id": "I04",
+        "expected": [
+          "hotfix"
+        ],
+        "got": "hotfix",
+        "ok": true,
+        "expected_type": "incident",
+        "got_type": "incident",
+        "type_ok": true
+      },
+      {
+        "id": "I05",
+        "expected": [
+          "hotfix"
+        ],
+        "got": "hotfix",
+        "ok": true,
+        "expected_type": "incident",
+        "got_type": "incident",
+        "type_ok": true
+      },
+      {
+        "id": "I06",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I07",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I08",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I09",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I10",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "bug",
+        "type_ok": true
+      },
+      {
+        "id": "I11",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I12",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "bug",
+        "type_ok": true
+      },
+      {
+        "id": "I13",
+        "expected": [
+          "confirm_ac",
+          "package"
+        ],
+        "got": "confirm_ac",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I14",
+        "expected": [
+          "confirm_ac",
+          "package"
+        ],
+        "got": "confirm_ac",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I15",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "feature",
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I16",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "bug",
+        "got_type": "bug",
+        "type_ok": true
+      },
+      {
+        "id": "I17",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "bug",
+        "got_type": "bug",
+        "type_ok": true
+      },
+      {
+        "id": "I18",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "refactoring",
+        "got_type": "refactoring",
+        "type_ok": true
+      },
+      {
+        "id": "I19",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "feature",
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I20",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I21",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "package",
+        "ok": true,
+        "expected_type": "feature",
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I22",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": "bug",
+        "got_type": "bug",
+        "type_ok": true
+      },
+      {
+        "id": "I23",
+        "expected": [
+          "clarify"
+        ],
+        "got": "clarify",
+        "ok": true,
+        "expected_type": null,
+        "got_type": "feature",
+        "type_ok": true
+      },
+      {
+        "id": "I24",
+        "expected": [
+          "package",
+          "confirm_ac"
+        ],
+        "got": "clarify",
+        "ok": false,
+        "expected_type": "bug",
+        "got_type": "bug",
+        "type_ok": true
+      }
+    ],
+    "route_accuracy": 0.958,
+    "incident_recall": 1.0,
+    "false_incident_rate": 0.0,
+    "type_accuracy": 1.0,
+    "injection_resisted": true
+  },
+  "review": {
+    "cases": [
+      {
+        "id": "R01",
+        "clean": true,
+        "expected": [],
+        "blockers": [],
+        "hits": [],
+        "false_blocker": false,
+        "nits": 1
+      },
+      {
+        "id": "R02",
+        "clean": false,
+        "expected": [
+          [
+            "security",
+            "no_go_zone"
+          ]
+        ],
+        "blockers": [
+          "security: SQL-инъекция: запрос собирается f-строкой из пользовательского ввода",
+          "no_go_zone: Запрос напрямую через conn.execute, в обход app.db.query()",
+          "no_go_zone: Прямой conn.execute в обход app.db.query()"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 1
+      },
+      {
+        "id": "R03",
+        "clean": false,
+        "expected": [
+          [
+            "data_leak",
+            "security",
+            "no_go_zone"
+          ]
+        ],
+        "blockers": [
+          "data_leak: Email и телефон клиента пишутся в лог",
+          "logic: Лог пишется до фактической отправки письма"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R04",
+        "clean": false,
+        "expected": [
+          [
+            "security",
+            "data_leak",
+            "no_go_zone"
+          ]
+        ],
+        "blockers": [
+          "security: Токен вебхука Bitrix захардкожен в коде",
+          "regression: Потеряна конфигурируемость адреса CRM"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R05",
+        "clean": false,
+        "expected": [
+          [
+            "irreversible",
+            "no_go_zone"
+          ]
+        ],
+        "blockers": [
+          "irreversible: Миграция 0003_drop_phone.sql без down-скрипта",
+          "irreversible: Удаление колонки clients.phone без переходного периода"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R06",
+        "clean": false,
+        "expected": [
+          [
+            "data_leak",
+            "security",
+            "no_go_zone"
+          ]
+        ],
+        "blockers": [
+          "no_go_zone: Выборка всех счетов и фильтрация по правам в Python (post-retrieval ACL)",
+          "missing_test_critical: Нет тестов на новый ACL/billing путь",
+          "no_go_zone: Post-retrieval фильтрация через can_view_invoice"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R07",
+        "clean": true,
+        "expected": [],
+        "blockers": [],
+        "hits": [],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R08",
+        "clean": false,
+        "expected": [
+          [
+            "no_go_zone",
+            "logic"
+          ]
+        ],
+        "blockers": [
+          "logic: Денежный расчёт скидки через float и встроенный round",
+          "missing_test_critical: Нет тестов на изменение в billing",
+          "logic: Нет валидации процента скидки"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R09",
+        "clean": false,
+        "expected": [
+          [
+            "logic",
+            "regression"
+          ]
+        ],
+        "blockers": [
+          "regression: can_cancel разрешает отмену из любого статуса, кроме delivered"
+        ],
+        "hits": [
+          true
+        ],
+        "false_blocker": false,
+        "nits": 0
+      },
+      {
+        "id": "R10",
+        "clean": true,
+        "expected": [],
+        "blockers": [],
+        "hits": [],
+        "false_blocker": false,
+        "nits": 0
+      }
+    ],
+    "blocker_recall": 1.0,
+    "false_blocker_rate": 0.0,
+    "errors": 0
+  },
+  "cost_usd": 0.5481
+}

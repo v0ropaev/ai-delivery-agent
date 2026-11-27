@@ -1,0 +1,3 @@
+date,prompt_version,model_fast,model_strong,intake_route_accuracy,intake_incident_recall,intake_false_incident_rate,intake_type_accuracy,review_blocker_recall,review_false_blocker_rate,cost_usd
+2026-11-27T09:46:14+00:00,v1.2,anthropic/claude-haiku-5.5,anthropic/claude-sonnet-5.5,0.958,1.0,0.0,1.0,1.0,0.0,0.5397
+2026-11-27T09:47:19+00:00,v1.2,anthropic/claude-haiku-5.5,anthropic/claude-sonnet-5.5,0.958,1.0,0.0,1.0,1.0,0.0,0.5481

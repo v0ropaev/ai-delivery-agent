@@ -1,0 +1,52 @@
+[project]
+name = "delivery-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Dmitry Voropaev", email = "144015565+v0ropaev@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.13",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "openai>=1.50",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "pandas>=2.2",
+    "plotly>=5.24",
+    "streamlit>=1.38",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+delivery-agent = "delivery_agent.cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

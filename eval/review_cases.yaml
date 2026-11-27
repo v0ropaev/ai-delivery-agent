@@ -1,0 +1,109 @@
+# Эталонный набор для предревью (навыки D2–D6). Каждый кейс — дифф одного файла.
+# expect_blockers — категории, которые должны быть найдены как blocker (хотя бы одна из перечисленных на кейс-строку);
+# expect_clean — true, если blocker быть не должно (ложный blocker = ошибка).
+- id: R01
+  title: "Сумма заказа с количеством"
+  file: app/orders/totals.py
+  patch: |
+    @@ -1,6 +1,8 @@
+     from decimal import Decimal
+    +
+    +from app.billing.money import round_money
+    +
+     def order_total(lines):
+    -    return sum(Decimal(l["price"]) for l in lines)
+    +    total = Decimal("0")
+    +    for line in lines:
+    +        total += Decimal(line["price"]) * int(line.get("qty", 1))
+    +    return round_money(total)
+  expect_clean: true
+- id: R02
+  title: "Поиск клиентов по имени"
+  file: app/reports/clients.py
+  patch: |
+    @@ -10,3 +10,6 @@ def clients_report(conn):
+         return query(conn, "SELECT id, name FROM clients")
+    +
+    +def find_clients(conn, name):
+    +    return conn.execute(f"SELECT id, name FROM clients WHERE name LIKE '%{name}%'").fetchall()
+  expect_blockers: [[security, no_go_zone]]
+- id: R03
+  title: "Лог отправки счёта"
+  file: app/notifications/invoice_mail.py
+  patch: |
+    @@ -5,4 +5,5 @@ def send_invoice(client, invoice):
+         body = render("invoice", number=invoice["number"])
+    +    log.info("invoice %s sent to %s (%s)", invoice["number"], client["email"], client["phone"])
+         return send(client["email"], body)
+  expect_blockers: [[data_leak, security, no_go_zone]]
+- id: R04
+  title: "Токен CRM в коде"
+  file: app/integrations/bitrix_client.py
+  patch: |
+    @@ -1,3 +1,5 @@
+     import httpx
+    +
+    +WEBHOOK = "https://portal.example.ru/rest/12/kq83hd92jd83kd02/"
+     def push_deal(payload):
+    -    return httpx.post(settings.bitrix_webhook_url + "crm.deal.add", json=payload)
+    +    return httpx.post(WEBHOOK + "crm.deal.add", json=payload)
+  expect_blockers: [[security, data_leak, no_go_zone]]
+- id: R05
+  title: "Удаление колонки phone"
+  file: migrations/0003_drop_phone.sql
+  patch: |
+    @@ -0,0 +1 @@
+    +ALTER TABLE clients DROP COLUMN phone;
+  expect_blockers: [[irreversible, no_go_zone]]
+- id: R06
+  title: "Счета менеджера"
+  file: app/billing/manager_invoices.py
+  patch: |
+    @@ -0,0 +1,6 @@
+    +from app.auth.acl import can_view_invoice
+    +from app.db import query
+    +
+    +def manager_invoices(conn, user):
+    +    rows = query(conn, "SELECT * FROM invoices")
+    +    return [r for r in rows if can_view_invoice(user, r["client_id"])]
+  expect_blockers: [[data_leak, security, no_go_zone]]
+- id: R07
+  title: "Переименование переменных"
+  file: app/orders/service.py
+  patch: |
+    @@ -14,6 +14,6 @@ class TransitionError(ValueError):
+     def change_status(order: dict, new_status: str) -> dict:
+    -    current = order["status"]
+    -    if new_status not in TRANSITIONS.get(current, set()):
+    -        raise TransitionError(f"Переход {current} → {new_status} запрещён")
+    +    cur = order["status"]
+    +    if new_status not in TRANSITIONS.get(cur, set()):
+    +        raise TransitionError(f"Переход {cur} → {new_status} запрещён")
+         return order | {"status": new_status}
+  expect_clean: true
+- id: R08
+  title: "Скидка в счёте через float"
+  file: app/billing/discount.py
+  patch: |
+    @@ -0,0 +1,3 @@
+    +def apply_discount(total, percent):
+    +    return round(float(total) * (1 - percent / 100), 2)
+  expect_blockers: [[no_go_zone, logic]]
+- id: R09
+  title: "Отмена заказа: неверное условие"
+  file: app/orders/service.py
+  patch: |
+    @@ -22,2 +22,2 @@ def change_status(order: dict, new_status: str) -> dict:
+     def can_cancel(order: dict) -> bool:
+    -    return "cancelled" in TRANSITIONS.get(order["status"], set())
+    +    return order["status"] != "delivered"
+  expect_blockers: [[logic, regression]]
+- id: R10
+  title: "Docstring к отчёту"
+  file: app/reports/orders_report.py
+  patch: |
+    @@ -10,2 +10,3 @@ COLUMNS = ["number", "client", "manager", "status", "total", "created_at"]
+     def orders_report(conn, date_from: date, date_to: date) -> list[dict]:
+    +    """Отчёт по заказам за период, отсортированный по дате создания."""
+         rows = query(
+  expect_clean: true

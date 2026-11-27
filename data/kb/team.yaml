@@ -1,0 +1,29 @@
+# Состав команды и модули сервиса-песочницы orders-portal (B2B-портал заказов).
+# Команда вымышленная: используется для рекомендации исполнителя (навык A12).
+lead:
+  login: lead
+  name: Тимлид
+modules:
+  auth: вход, токены, роли и права доступа (ACL)
+  orders: заказы, статусы, публичный API v1 заказов
+  billing: счета, оплаты, акты, расчёт НДС
+  reports: выгрузки и отчёты (CSV, XLSX), фильтры отчётов
+  notifications: email- и Telegram-уведомления клиентам и менеджерам
+  integrations: синхронизация с CRM (Битрикс24) и 1С
+  db: модели данных и миграции
+developers:
+  - login: anna
+    name: Анна Ковалёва
+    modules: [billing, reports]
+  - login: boris
+    name: Борис Елисеев
+    modules: [auth, integrations]
+  - login: vera
+    name: Вера Мартынова
+    modules: [notifications, orders]
+  - login: gleb
+    name: Глеб Соколов
+    modules: [integrations, db]
+  - login: dina
+    name: Дина Осипова
+    modules: [orders, reports, auth]
