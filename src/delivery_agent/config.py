@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     lead_chat_id: int | None = None  # куда уходят пакеты на подтверждение; пусто — в чат автора (демо)
     reviewer_chat_id: int | None = None  # куда уходит бриф ревьюеру; пусто — в чат автора (демо)
     demo_mode: bool = True  # разрешает /role для показа всех ролей одним человеком
+    telegram_proxy: str = ""  # http:// или socks5:// прокси до api.telegram.org; пусто — HTTPS_PROXY из окружения
 
     # GitHub (песочница вместо Битрикс24 и GitLab)
     github_token: str = ""

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.enums import ChatAction, ParseMode
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import BotCommand, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
@@ -94,7 +96,11 @@ async def main() -> None:
         raise SystemExit("TELEGRAM_BOT_TOKEN не задан в .env")
     agent = Agent.from_settings(s)
     await agent.d.kb.ensure_index()
-    bot = Bot(s.telegram_bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    proxy = s.telegram_proxy or os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    session = AiohttpSession(proxy=proxy) if proxy else AiohttpSession()
+    if proxy:
+        log.info("Telegram через прокси %s", proxy.split("@")[-1])
+    bot = Bot(s.telegram_bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await bot.set_my_commands(
         [
             BotCommand(command="help", description="Что умеет агент"),

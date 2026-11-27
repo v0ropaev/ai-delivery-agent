@@ -69,7 +69,8 @@ def main() -> None:
     sy.add_argument("--weeks", type=int, default=6)
     sy.add_argument("--seed", type=int, default=7)
     args = p.parse_args()
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    if args.cmd != "bot":  # бот настраивает журнал сам (INFO), остальным командам достаточно предупреждений
+        logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 
     if args.cmd == "bot":
         from .bot import run
