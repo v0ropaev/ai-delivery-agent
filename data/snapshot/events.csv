@@ -1,0 +1,46 @@
+ts,entity_id,kind,payload,is_synthetic
+2026-11-27T09:17:11+00:00,T-9201,task_received,"{""chars"": 67}",0
+2026-11-27T09:17:15+00:00,T-9201,routed,"{""route"": ""clarify"", ""gaps"": [""goal"", ""acceptance_criteria"", ""scope_single"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T09:17:20+00:00,T-9201,clarification_requested,"{""round"": 1, ""questions"": 5}",0
+2026-11-27T09:17:38+00:00,T-9201,customer_answered,"{""round"": 1}",0
+2026-11-27T09:17:45+00:00,T-9201,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria""], ""round"": 1}",0
+2026-11-27T09:17:52+00:00,T-9201,clarification_requested,"{""round"": 2, ""questions"": 5}",0
+2026-11-27T09:19:06+00:00,T-9201,cancelled_by_customer,{},0
+2026-11-27T09:19:09+00:00,T-7EEB,task_received,"{""chars"": 67}",0
+2026-11-27T09:19:13+00:00,T-7EEB,routed,"{""route"": ""clarify"", ""gaps"": [""goal"", ""acceptance_criteria"", ""scope_single"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T09:19:19+00:00,T-7EEB,clarification_requested,"{""round"": 1, ""questions"": 3}",0
+2026-11-27T09:19:27+00:00,T-7EEB,customer_answered,"{""round"": 1}",0
+2026-11-27T09:19:36+00:00,T-7EEB,routed,"{""route"": ""confirm_ac"", ""gaps"": [""acceptance_criteria""], ""round"": 1}",0
+2026-11-27T09:19:40+00:00,T-7EEB,clarification_requested,"{""round"": 2, ""questions"": 0}",0
+2026-11-27T09:19:46+00:00,T-7EEB,customer_answered,"{""round"": 2}",0
+2026-11-27T09:19:55+00:00,T-7EEB,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 2}",0
+2026-11-27T09:20:00+00:00,T-7EEB,clarification_requested,"{""round"": 3, ""questions"": 3}",0
+2026-11-27T09:21:02+00:00,T-7EEB,cancelled_by_customer,{},0
+2026-11-27T09:21:05+00:00,T-819B,task_received,"{""chars"": 67}",0
+2026-11-27T09:21:14+00:00,T-819B,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T09:21:23+00:00,T-819B,clarification_requested,"{""round"": 1, ""questions"": 3}",0
+2026-11-27T09:21:29+00:00,T-819B,customer_answered,"{""round"": 1}",0
+2026-11-27T09:21:33+00:00,T-819B,routed,"{""route"": ""confirm_ac"", ""gaps"": [""acceptance_criteria""], ""round"": 1}",0
+2026-11-27T09:21:40+00:00,T-819B,clarification_requested,"{""round"": 2, ""questions"": 0}",0
+2026-11-27T09:21:40+00:00,T-819B,ac_confirmed,"{""count"": 6}",0
+2026-11-27T09:21:46+00:00,T-819B,routed,"{""route"": ""package"", ""gaps"": [], ""round"": 2}",0
+2026-11-27T09:21:47+00:00,T-819B,package_sent,"{""kind"": ""normal"", ""est_lines"": 460}",0
+2026-11-27T09:21:47+00:00,T-819B,lead_approved,"{""edits"": 0}",0
+2026-11-27T09:21:48+00:00,T-819B,issue_created,"{""issues"": 1}",0
+2026-11-27T09:22:32+00:00,R-497F,review_started,"{""pr"": 2, ""size"": 47}",0
+2026-11-27T09:22:51+00:00,R-497F,review_published,"{""cycle"": 1, ""blocker"": 16, ""nit"": 3, ""later"": 1}",0
+2026-11-27T09:23:59+00:00,R-BFDB,review_started,"{""pr"": 2, ""size"": 47}",0
+2026-11-27T09:24:18+00:00,R-BFDB,review_published,"{""cycle"": 1, ""blocker"": 9, ""nit"": 1, ""later"": 3}",0
+2026-11-27T09:25:11+00:00,R-BFDB,review_published,"{""cycle"": 2, ""blocker"": 2, ""nit"": 1, ""later"": 1}",0
+2026-11-27T09:26:59+00:00,R-BFDB,review_published,"{""cycle"": 3, ""blocker"": 1, ""nit"": 0, ""later"": 1}",0
+2026-11-27T09:27:36+00:00,T-8E46,task_received,"{""chars"": 502}",0
+2026-11-27T09:27:42+00:00,T-8E46,routed,"{""route"": ""confirm_ac"", ""gaps"": [""acceptance_criteria""], ""round"": 0}",0
+2026-11-27T09:27:47+00:00,T-8E46,clarification_requested,"{""round"": 1, ""questions"": 0}",0
+2026-11-27T09:28:03+00:00,T-8E46,ac_confirmed,"{""count"": 3}",0
+2026-11-27T09:28:11+00:00,T-8E46,routed,"{""route"": ""package"", ""gaps"": [], ""round"": 1}",0
+2026-11-27T09:28:11+00:00,T-8E46,package_sent,"{""kind"": ""normal"", ""est_lines"": 80}",0
+2026-11-27T09:28:11+00:00,T-8E46,lead_approved,"{""edits"": 0}",0
+2026-11-27T09:28:13+00:00,T-8E46,issue_created,"{""issues"": 1}",0
+2026-11-27T09:28:40+00:00,R-D105,review_started,"{""pr"": 4, ""size"": 62}",0
+2026-11-27T09:28:47+00:00,R-D105,review_published,"{""cycle"": 1, ""blocker"": 0, ""nit"": 1, ""later"": 0}",0
+2026-11-27T09:28:55+00:00,R-D105,ready_for_human,"{""cycles"": 1}",0

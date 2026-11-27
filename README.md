@@ -95,6 +95,21 @@ flowchart LR
 Гипотеза «голосование трёх проверок DoR снизит разброс» проверена (по 3 прогона) и не подтвердилась — оставлена
 за настройкой `DOR_VOTES`, по умолчанию выключена.
 
+## Метрики и мониторинг (ДЗ 3)
+
+- [Описание бизнес-метрик](docs/metrics.md): 11 метрик результативности, качества, эффективности и надёжности,
+  правила расчёта, источники, обработка пропусков, ограничения выборки, разбор сбоя.
+- Дашборд на Streamlit (`dashboard/app.py`): ссылка — в таблице сдачи ДЗ. Цели и AS-IS на каждом показателе,
+  сравнение с прошлым периодом, блок «где нужно внимание», журнал сбоев и трассировка запуска по шагам графа навыков.
+- Данные — журнал агента (`runs`, `steps`, `events`), снимок в `data/snapshot`. Реальные запуски дополнены
+  синтетической историей за 6 недель (помечена `is_synthetic`, отключается на дашборде).
+
+```bash
+uv run delivery-agent export      # журнал SQLite → data/snapshot/*.csv
+uv run delivery-agent metrics     # те же значения, что на дашборде (--real-only — без синтетики)
+uv run --extra dashboard streamlit run dashboard/app.py
+```
+
 ## Запуск
 
 ```bash
@@ -103,7 +118,7 @@ cp .env.example .env            # OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN, GITHUB
 uv run delivery-agent bot       # Telegram-бот (long polling)
 uv run delivery-agent chat      # тот же агент в терминале, без Telegram: кнопки — командой !N
 uv run delivery-agent eval      # оценка качества на эталонном наборе
-uv run pytest -q                # 42 теста: правила, LLM-клиент, сквозные сценарии со сбоями
+uv run pytest -q                # 44 теста: правила, LLM-клиент, сквозные сценарии со сбоями, метрики
 ```
 
 В демо-режиме (`DEMO_MODE=true`) все роли можно показать одним аккаунтом: `/role customer|lead|dev|reviewer`.

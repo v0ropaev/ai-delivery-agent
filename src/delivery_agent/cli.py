@@ -61,6 +61,8 @@ def main() -> None:
     sub.add_parser("chat", help="локальный чат без Telegram")
     ex = sub.add_parser("export", help="выгрузить журнал в CSV для дашборда")
     ex.add_argument("--out", default="data/snapshot")
+    me = sub.add_parser("metrics", help="посчитать метрики по снимку журнала (то же, что на дашборде)")
+    me.add_argument("--real-only", action="store_true", help="без синтетической истории")
     ev = sub.add_parser("eval", help="прогнать оценочный набор")
     ev.add_argument("--only", choices=["intake", "review"], default=None)
     sy = sub.add_parser("synthetic", help="сгенерировать синтетическую историю журнала")
@@ -79,6 +81,10 @@ def main() -> None:
         from .metrics import export_snapshot
 
         export_snapshot(args.out)
+    elif args.cmd == "metrics":
+        from .metrics import print_report
+
+        print_report(include_synthetic=not args.real_only)
     elif args.cmd == "eval":
         from .evaluation import run_eval
 

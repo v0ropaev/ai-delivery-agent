@@ -12,6 +12,7 @@ dependencies = [
     "httpx>=0.27",
     "numpy>=1.26",
     "openai>=1.50",
+    "pandas>=2.2",
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
     "pyyaml>=6",
