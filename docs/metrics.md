@@ -5,7 +5,7 @@
 **результативнее** (быстрее доходит до результата), **качественнее** (меньше переделок и шума) и **эффективнее**
 (дешевле и без лишних действий), и работает ли сам агент **надёжно**.
 
-- Дашборд: ссылка — в таблице сдачи ДЗ (Streamlit, `dashboard/app.py`).
+- Дашборд: https://ai-delivery-agent-metrics.streamlit.app/ (Streamlit, `dashboard/app.py`).
 - Расчёт: `src/delivery_agent/metrics.py` — один модуль и для дашборда, и для командной строки.
 - Воспроизвести все значения ниже: `uv run delivery-agent metrics` (с синтетической историей) и
   `uv run delivery-agent metrics --real-only` (только реальные запуски).
