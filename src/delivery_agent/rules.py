@@ -101,8 +101,11 @@ def estimate_size(scope: ScopeGuess, similar: list[dict], limit: int = 500) -> S
     same_kind = [t for t in similar if t.get("change_kind") == scope.change_kind] or similar
     sizes = [t["actual_lines"] for t in same_kind[:5]]
     base = statistics.median(sizes) if sizes else DEFAULT_BY_KIND.get(scope.change_kind, 200)
-    extra_modules = max(len(scope.modules) - 1, 0)
-    lines = int(round(base * (1 + 0.35 * extra_modules), -1))
+    # Похожие задачи сами бывают многомодульными — надбавка только за модули сверх их типичного числа,
+    # иначе многомодульность учитывается дважды (найдено на живой заявке T-439D: 550 строк вместо ~420).
+    typical = statistics.median(len(t.get("modules", [None])) for t in same_kind[:5]) if sizes else 1
+    extra_modules = max(len(scope.modules) - typical, 0)
+    lines = int(round(base * (1 + 0.3 * extra_modules), -1))
     band = "S" if lines < 200 else "M" if lines <= 500 else "L" if lines <= 1000 else "XL"
     return SizeEstimate(lines, [t["id"] for t in same_kind[:5]], lines > limit, band)
 

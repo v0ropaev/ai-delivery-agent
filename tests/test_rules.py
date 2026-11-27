@@ -54,9 +54,20 @@ def test_estimate_size_uses_same_kind_median_and_extra_modules():
     one = estimate_size(ScopeGuess(modules=["reports"], change_kind="new_feature", rationale=""), similar)
     assert one.lines == 350 and one.band == "M" and not one.needs_decomposition and one.basis == ["A", "B"]
     two = estimate_size(ScopeGuess(modules=["reports", "billing"], change_kind="new_feature", rationale=""), similar)
-    assert two.lines == 470  # 350 * 1.35, округление до десятков
+    assert two.lines == 460  # 350 * 1.3: похожие задачи одномодульные, один модуль сверх типичного
     three = estimate_size(ScopeGuess(modules=["reports", "billing", "db"], change_kind="new_feature", rationale=""), similar)
-    assert three.needs_decomposition and three.band == "L"
+    assert three.needs_decomposition and three.band == "L"  # 350 * 1.6 = 560
+
+
+def test_estimate_size_does_not_double_count_multimodule_history():
+    similar = [
+        {"id": "T-101", "change_kind": "new_feature", "actual_lines": 340, "modules": ["reports", "billing"]},
+        {"id": "T-111", "change_kind": "new_feature", "actual_lines": 480, "modules": ["billing", "reports"]},
+        {"id": "T-117", "change_kind": "new_feature", "actual_lines": 310, "modules": ["reports", "billing"]},
+        {"id": "T-131", "change_kind": "new_feature", "actual_lines": 260, "modules": ["reports", "orders"]},
+    ]
+    est = estimate_size(ScopeGuess(modules=["billing", "reports", "auth"], change_kind="new_feature", rationale=""), similar)
+    assert est.lines == 420 and not est.needs_decomposition  # было 550 и лишняя декомпозиция
 
 
 def test_estimate_size_default_without_history():

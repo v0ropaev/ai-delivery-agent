@@ -49,7 +49,7 @@ def dor(ok: bool) -> dict:
 CLS_FEATURE = {"task_type": "feature", "urgency": "normal", "is_incident": False, "rationale": "новая выгрузка"}
 CLS_INCIDENT = {"task_type": "incident", "urgency": "critical", "is_incident": True, "rationale": "прод лежит"}
 SCOPE_SMALL = {"modules": ["reports", "billing"], "change_kind": "small_fix", "rationale": "фильтр"}
-SCOPE_BIG = {"modules": ["integrations", "billing", "db"], "change_kind": "integration", "rationale": "обмен с 1С"}
+SCOPE_BIG = {"modules": ["integrations", "billing", "db", "orders", "reports"], "change_kind": "integration", "rationale": "обмен с 1С"}
 CLARIFY = {
     "questions": ["За какой период нужна выгрузка: день, неделя или произвольный?", "Формат: XLSX или CSV?"],
     "draft_ac": ["Дано: оплаты за день. Когда: выгрузка. Тогда: XLSX со всеми оплатами (предположение)"],

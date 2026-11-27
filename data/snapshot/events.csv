@@ -44,3 +44,13 @@ ts,entity_id,kind,payload,is_synthetic
 2026-11-27T09:28:40+00:00,R-D105,review_started,"{""pr"": 4, ""size"": 62}",0
 2026-11-27T09:28:47+00:00,R-D105,review_published,"{""cycle"": 1, ""blocker"": 0, ""nit"": 1, ""later"": 0}",0
 2026-11-27T09:28:55+00:00,R-D105,ready_for_human,"{""cycles"": 1}",0
+2026-11-27T10:03:29+00:00,T-439D,task_received,"{""chars"": 393}",0
+2026-11-27T10:03:37+00:00,T-439D,routed,"{""route"": ""package"", ""gaps"": [], ""round"": 0}",0
+2026-11-27T10:03:47+00:00,T-439D,package_sent,"{""kind"": ""normal"", ""est_lines"": 550}",0
+2026-11-27T10:03:53+00:00,T-439D,lead_approved,"{""edits"": 0}",0
+2026-11-27T10:04:01+00:00,T-439D,issue_created,"{""issues"": 4}",0
+2026-11-27T10:05:05+00:00,T-8D0B,task_received,"{""chars"": 393}",0
+2026-11-27T10:05:13+00:00,T-8D0B,routed,"{""route"": ""package"", ""gaps"": [], ""round"": 0}",0
+2026-11-27T10:05:15+00:00,T-8D0B,package_sent,"{""kind"": ""normal"", ""est_lines"": 420}",0
+2026-11-27T10:05:15+00:00,T-8D0B,lead_approved,"{""edits"": 0}",0
+2026-11-27T10:05:17+00:00,T-8D0B,issue_created,"{""issues"": 1}",0
