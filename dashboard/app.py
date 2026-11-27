@@ -43,8 +43,13 @@ MSK = "Europe/Moscow"
 st.set_page_config(page_title="Агент поставки задач — метрики", page_icon="📊", layout="wide")
 
 
-@st.cache_data(ttl=600)
-def load(include_synthetic: bool) -> dict[str, pd.DataFrame]:
+def snapshot_stamp() -> float:
+    """Время изменения файлов снимка: новый снимок в репозитории сразу сбрасывает кеш."""
+    return max((f.stat().st_mtime for f in M.SNAPSHOT.glob("*.csv")), default=0.0)
+
+
+@st.cache_data
+def load(include_synthetic: bool, stamp: float) -> dict[str, pd.DataFrame]:
     return M.load(M.SNAPSHOT, include_synthetic)
 
 
@@ -151,7 +156,7 @@ include_syn = c2.toggle(
     value=True,
     help="История за 6 недель сгенерирована по реальным замерам агента; реальные запуски — песочница, 27.11.2026",
 )
-frames_all = load(include_syn)
+frames_all = load(include_syn, snapshot_stamp())
 runs_all = frames_all["runs"]
 if runs_all.empty:
     st.warning("Нет данных в data/snapshot. Выполните `uv run delivery-agent export` и `uv run delivery-agent synthetic`.")
