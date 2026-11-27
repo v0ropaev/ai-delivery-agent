@@ -54,3 +54,40 @@ ts,entity_id,kind,payload,is_synthetic
 2026-11-27T10:05:15+00:00,T-8D0B,package_sent,"{""kind"": ""normal"", ""est_lines"": 420}",0
 2026-11-27T10:05:15+00:00,T-8D0B,lead_approved,"{""edits"": 0}",0
 2026-11-27T10:05:17+00:00,T-8D0B,issue_created,"{""issues"": 1}",0
+2026-11-27T11:26:32+00:00,T-6CFA,task_received,"{""chars"": 67}",0
+2026-11-27T11:26:38+00:00,T-6CFA,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T11:26:48+00:00,T-6CFA,clarification_requested,"{""round"": 1, ""questions"": 3}",0
+2026-11-27T11:27:43+00:00,T-6CFA,ac_confirmed,"{""count"": 5}",0
+2026-11-27T11:27:51+00:00,T-6CFA,routed,"{""route"": ""clarify"", ""gaps"": [""inputs_examples""], ""round"": 1}",0
+2026-11-27T11:27:55+00:00,T-6CFA,clarification_requested,"{""round"": 2, ""questions"": 3}",0
+2026-11-27T11:28:21+00:00,T-6CFA,ac_confirmed,"{""count"": 5}",0
+2026-11-27T11:28:30+00:00,T-6CFA,routed,"{""route"": ""clarify"", ""gaps"": [""inputs_examples""], ""round"": 2}",0
+2026-11-27T11:28:39+00:00,T-6CFA,clarification_requested,"{""round"": 3, ""questions"": 3}",0
+2026-11-27T11:29:05+00:00,T-6CFA,ac_confirmed,"{""count"": 5}",0
+2026-11-27T11:29:13+00:00,T-6CFA,routed,"{""route"": ""escalate_incomplete"", ""gaps"": [""inputs_examples""], ""round"": 3}",0
+2026-11-27T11:29:14+00:00,T-6CFA,package_sent,"{""kind"": ""incomplete"", ""est_lines"": 510}",0
+2026-11-27T11:29:37+00:00,T-6CFA,lead_approved,"{""edits"": 0}",0
+2026-11-27T11:29:39+00:00,T-6CFA,issue_created,"{""issues"": 1}",0
+2026-11-27T12:25:58+00:00,T-14A1,task_received,"{""chars"": 67}",0
+2026-11-27T12:26:03+00:00,T-14A1,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T12:26:07+00:00,T-14A1,clarification_requested,"{""round"": 1, ""questions"": 3}",0
+2026-11-27T12:27:51+00:00,T-14A1,cancelled_by_customer,{},0
+2026-11-27T12:30:31+00:00,T-41DC,task_received,"{""chars"": 67}",0
+2026-11-27T12:30:36+00:00,T-41DC,routed,"{""route"": ""clarify"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T12:30:41+00:00,T-41DC,clarification_requested,"{""round"": 1, ""questions"": 3}",0
+2026-11-27T12:31:43+00:00,T-41DC,customer_answered,"{""round"": 1}",0
+2026-11-27T12:31:49+00:00,T-41DC,routed,"{""route"": ""confirm_ac"", ""gaps"": [""acceptance_criteria""], ""round"": 1}",0
+2026-11-27T12:31:53+00:00,T-41DC,clarification_requested,"{""round"": 2, ""questions"": 0}",0
+2026-11-27T12:32:22+00:00,T-41DC,ac_confirmed,"{""count"": 6}",0
+2026-11-27T12:32:28+00:00,T-41DC,routed,"{""route"": ""package"", ""gaps"": [], ""round"": 2}",0
+2026-11-27T12:32:29+00:00,T-41DC,package_sent,"{""kind"": ""normal"", ""est_lines"": 380}",0
+2026-11-27T12:33:22+00:00,T-41DC,lead_edited,{},0
+2026-11-27T12:33:31+00:00,T-41DC,lead_approved,"{""edits"": 1}",0
+2026-11-27T12:33:34+00:00,T-41DC,issue_created,"{""issues"": 1}",0
+2026-11-27T12:34:41+00:00,R-A44A,review_started,"{""pr"": 10, ""size"": 34}",0
+2026-11-27T12:34:55+00:00,R-A44A,review_published,"{""cycle"": 1, ""blocker"": 6, ""nit"": 0, ""later"": 0}",0
+2026-11-27T12:37:36+00:00,R-A44A,review_published,"{""cycle"": 2, ""blocker"": 0, ""nit"": 0, ""later"": 0}",0
+2026-11-27T12:37:52+00:00,R-A44A,ready_for_human,"{""cycles"": 2}",0
+2026-11-27T12:39:26+00:00,T-97D9,task_received,"{""chars"": 83}",0
+2026-11-27T12:39:34+00:00,T-97D9,routed,"{""route"": ""hotfix"", ""gaps"": [""acceptance_criteria"", ""inputs_examples""], ""round"": 0}",0
+2026-11-27T12:39:34+00:00,T-97D9,package_sent,"{""kind"": ""hotfix"", ""est_lines"": 50}",0
