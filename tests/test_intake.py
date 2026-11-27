@@ -223,3 +223,26 @@ async def test_only_ac_missing_agent_drafts_ac_and_customer_confirms(chat, llm):
     assert llm.count("Clarification") == 0
     await chat.press("ac_ok:")
     assert "передана тимлиду" in chat.text()
+
+
+async def test_after_ac_confirmed_remaining_gap_asks_only_questions_and_offers_escalation(chat, llm, agent):
+    """Живой случай T-6CFA: AC подтверждены, но нет примеров — не предлагать AC снова, дать выход «тимлиду как есть»."""
+    gaps_ac_inputs = dor(True)
+    gaps_ac_inputs["items"][1]["status"] = "missing"
+    gaps_ac_inputs["items"][3]["status"] = "missing"
+    only_inputs = dor(True)
+    only_inputs["items"][3]["status"] = "unclear"
+    llm.set("Card", CARD_VAGUE)
+    llm.set("DoRResult", gaps_ac_inputs, only_inputs)
+    llm.set("Classification", CLS_FEATURE)
+    llm.set("ScopeGuess", SCOPE_SMALL)
+    llm.set("Clarification", CLARIFY)
+    await chat.say("Отчёт по оплатам")
+    await chat.press("ac_ok:")
+    assert "Критерии приёмки приняты" in chat.text()
+    labels = [b.text for o in chat.last for row in o.buttons for b in row]
+    assert "Принять предложенные AC" not in labels and "Передать тимлиду как есть" in labels
+    await chat.press("to_lead:")
+    assert "передана тимлиду с открытыми вопросами" in chat.text() and "Пакет с открытыми вопросами" in chat.text()
+    run = agent.d.store.one("SELECT outcome, human_required FROM runs ORDER BY started_at DESC LIMIT 1")
+    assert run["outcome"] == "escalated_by_customer" and run["human_required"] == 1

@@ -139,6 +139,27 @@ class IntakeService:
             run.finish("error", "internal_error", error=exc)
             return [Outgoing(chat, texts_internal_error(run.run_id))]
 
+    def _ac_confirmed(self, tid: str) -> bool:
+        return self.d.store.one("SELECT 1 FROM events WHERE entity_id = ? AND kind = 'ac_confirmed'", (tid,)) is not None
+
+    async def escalate_now(self, task: dict) -> list[Outgoing]:
+        """Заказчик сам передаёт заявку тимлиду как есть (нет данных для ответа) — без оставшихся раундов уточнений."""
+        run = Run(self.d.store, "intake_answer", task["task_id"], self.d.s.prompt_version)
+        tid, chat = task["task_id"], task["customer_chat"]
+        self.d.store.event(tid, "customer_escalated", {"round": task["rounds"]})
+        try:
+            card, analysis = Card(**task["card"]), task["analysis"]
+            package = await self._package(run, card, analysis, kind="incomplete", rounds=task["rounds"])
+        except LLMUnavailable as exc:
+            return self._degraded(run, tid, task["customer_id"], chat, task["raw_request"], exc)
+        self._save(tid, "awaiting_lead", analysis, package, lead_asked=True)
+        lead = self.d.lead_chat(chat)
+        run.finish("handoff", "escalated_by_customer", human_required=True)
+        return [
+            Outgoing(chat, f"Заявка {tid} передана тимлиду с открытыми вопросами. Я сообщу о решении."),
+            Outgoing(lead, self.d.addressed("Тимлид", lead, chat, render_package(tid, package)), lead_buttons(tid)),
+        ]
+
     def cancel(self, task: dict) -> list[Outgoing]:
         self.d.store.update("tasks", "task_id", task["task_id"], {"state": "cancelled", "closed_at": now_iso(), "updated_at": now_iso()})
         self.d.store.event(task["task_id"], "cancelled_by_customer")
@@ -210,7 +231,7 @@ class IntakeService:
     async def _act(self, run: Run, task: dict, card: Card, analysis: dict) -> list[Outgoing]:
         cls = Classification(**analysis["classification"])
         dor = DoRResult(**analysis["dor"])
-        if self.d.store.one("SELECT 1 FROM events WHERE entity_id = ? AND kind = 'ac_confirmed'", (task["task_id"],)):
+        if self._ac_confirmed(task["task_id"]):
             for item in dor.items:  # AC подтверждены заказчиком — решение человека важнее оценки модели
                 if item.key == "acceptance_criteria":
                     item.status, item.evidence = "ok", "критерии подтверждены заказчиком"
@@ -262,14 +283,17 @@ class IntakeService:
                 self.d.store.event(tid, "clarification_requested", {"round": rounds, "questions": len(clar.questions)})
                 st.detail = f"раунд {rounds}"
             run.finish("success", "needs_info" if route.kind == "clarify" else "ac_confirmation_requested")
-            accept = "Подтвердить критерии" if route.kind == "confirm_ac" else "Принять предложенные AC"
-            return [
-                Outgoing(
-                    chat,
-                    render_clarification(tid, card, clar, gaps_txt, rounds, self.d.s.max_clarification_rounds),
-                    [[Button(accept, f"ac_ok:{tid}")], [Button("Отменить заявку", f"cancel:{tid}")]],
+            ac_done = self._ac_confirmed(tid)
+            buttons: list[list[Button]] = []
+            if not ac_done:  # AC уже подтверждены — повторно их не предлагаем, иначе кажется, что агент ходит по кругу
+                buttons.append(
+                    [Button("Подтвердить критерии" if route.kind == "confirm_ac" else "Принять предложенные AC", f"ac_ok:{tid}")]
                 )
-            ]
+            if ac_done or rounds >= 2:  # выход из цикла по решению заказчика: нет данных — пусть решает тимлид
+                buttons.append([Button("Передать тимлиду как есть", f"to_lead:{tid}")])
+            buttons.append([Button("Отменить заявку", f"cancel:{tid}")])
+            text = render_clarification(tid, card, clar, gaps_txt, rounds, self.d.s.max_clarification_rounds, ac_done=ac_done)
+            return [Outgoing(chat, text, buttons)]
 
         kind = "incomplete" if route.kind == "escalate_incomplete" else "normal"
         package = await self._package(run, card, analysis, kind=kind, rounds=task["rounds"])
@@ -524,7 +548,13 @@ def texts_internal_error(run_id: str) -> str:
     return f"Не удалось обработать сообщение из-за внутренней ошибки. Она записана в журнал (запуск {run_id}). Попробуйте ещё раз."
 
 
-def render_clarification(tid: str, card: Card, clar: Clarification, gaps: str, rounds: int, max_rounds: int) -> str:
+def render_clarification(tid: str, card: Card, clar: Clarification, gaps: str, rounds: int, max_rounds: int, ac_done: bool = False) -> str:
+    if ac_done and clar.questions:
+        return (
+            f"<b>Заявка {tid}: {esc(card.title)}</b>\nКритерии приёмки приняты. Чтобы взять задачу в работу, осталось: {esc(gaps)}.\n\n"
+            f"<b>Вопросы</b>\n{numbered(clar.questions)}\n\n"
+            f"Ответьте одним сообщением. Если данных нет — передайте заявку тимлиду как есть. Раунд уточнений {rounds} из {max_rounds}."
+        )
     if not clar.questions:
         return (
             f"<b>Заявка {tid}: {esc(card.title)}</b>\n{esc(clar.message)}\n\n"

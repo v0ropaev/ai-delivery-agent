@@ -136,15 +136,17 @@ class Agent:
     async def _callback(self, user: dict, msg: Incoming) -> list[Outgoing]:
         action, _, rest = msg.text.partition(":")
         chat = msg.chat_id
-        if action in ("ac_ok", "cancel", "lead_ok", "lead_edit", "lead_no", "hf_ok", "hf_no"):
+        if action in ("ac_ok", "cancel", "to_lead", "lead_ok", "lead_edit", "lead_no", "hf_ok", "hf_no"):
             task = self.d.store.get_task(rest)
             if not task:
                 return [Outgoing(chat, "Заявка не найдена.")]
-            if action in ("ac_ok", "cancel"):
+            if action in ("ac_ok", "cancel", "to_lead"):
                 if task["customer_id"] != user["user_id"]:
                     return [Outgoing(chat, "Это действие доступно только автору заявки.")]
                 if task["state"] != "awaiting_customer":
                     return [Outgoing(chat, f"Заявка {rest} уже обработана.")]
+                if action == "to_lead":
+                    return await self.intake.escalate_now(task)
                 return await self.intake.accept_draft_ac(task) if action == "ac_ok" else self.intake.cancel(task)
             if not self._may(user, "lead"):
                 return [Outgoing(chat, "Решение по пакету принимает тимлид.")]

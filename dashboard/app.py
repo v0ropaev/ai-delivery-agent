@@ -26,6 +26,7 @@ GOOD, WARN, BAD = "#0ca30c", "#fab219", "#d03b3b"
 OUTCOMES = {
     "review_cycles_exceeded": "предревью не сошлось за 3 цикла",
     "escalated_incomplete": "3 раунда уточнений без DoR",
+    "escalated_by_customer": "заказчик передал лиду как есть",
     "hotfix_escalated": "инцидент — эскалация лиду",
     "llm_unavailable_handoff": "LLM недоступна → человеку",
     "tracker_error": "ошибка GitHub",

@@ -18,7 +18,7 @@ from .config import get_settings
 from .models import Outgoing
 
 log = logging.getLogger("delivery_agent.bot")
-LONG_RUNNING = ("ac_ok", "lead_ok", "lead_edit", "hf_ok", "hf_no", "rv_go", "rv_re", "later")
+LONG_RUNNING = ("ac_ok", "to_lead", "lead_ok", "lead_edit", "hf_ok", "hf_no", "rv_go", "rv_re", "later")
 
 
 def build_router(agent: Agent, bot: Bot) -> Router:
